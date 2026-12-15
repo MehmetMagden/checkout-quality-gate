@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Test & Rapor 
+allure-results/
+allure-report/
+test-results/
+playwright-report/
+blob-report/
+
+# Security
+.env
+*.auth.json
+storage_state*.json
+
+# IDE
+.DS_Store
+.vscode/
+.idea/
