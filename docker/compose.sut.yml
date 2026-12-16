@@ -1,0 +1,23 @@
+services:
+  sut-app:
+    image: bkimminich/juice-shop@sha256:4ad6595d7d2163136f8e54aaf6a38dea37aa1d470f46cd4da1160e659f6ccccd
+    container_name: qg-sut-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - "mailcatcher"
+    networks:
+      - sut-net
+
+  mailcatcher:
+    image: sj26/mailcatcher@sha256:572048324658d2198e0a96785cca4f0260f2c4cadb2cb057bd837b9ee0c60533
+    container_name: qg-mailcatcher
+    ports:
+      - "1080:1080"
+      - "1025:1025"
+    networks:
+      - sut-net
+
+networks:
+  sut-net:
+    driver: bridge
