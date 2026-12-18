@@ -49,12 +49,13 @@ jobs:
         run: |
           git fetch origin gh-pages:gh-pages
           git worktree add /tmp/gh-pages gh-pages
-          if [ -d /tmp/gh-pages/history ]; then
-            mkdir -p allure-results
+          mkdir -p allure-results
+          if [ -d /tmp/gh-pages/history ]; then            
             cp -r /tmp/gh-pages/history allure-results/history
           fi
+          git worktree remove --force /tmp/gh-pages || true
 
-      - name: Run API some tests with allure results
+      - name: Run API smoke tests with Allure results
         env:
           SUT_BASE_URL: http://127.0.0.1:3000
           PYTHONPATH: src
