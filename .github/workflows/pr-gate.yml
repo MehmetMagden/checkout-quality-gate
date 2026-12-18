@@ -33,8 +33,8 @@ jobs:
 
       - name: Run ruff and mypy
         run: |
-        ruff check .
-        mypy src tests
+          ruff check .
+          mypy src tests
 
   api-smoke:
     name: API Smoke Tests
