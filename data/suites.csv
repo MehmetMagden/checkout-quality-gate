@@ -1,2 +1,2 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"Verify the catalog endpoint responds with HTTP 200 and a non-empty product list.","54","test_get_products_returns_valid_catalog_payload","tests.api","2026-12-18","passed","2026-12-18","","test_catalog","",""
+"Verify the catalog endpoint responds with HTTP 200 and a non-empty product list.","52","test_get_products_returns_valid_catalog_payload","tests.api","2026-12-18","passed","2026-12-18","","test_catalog","",""
