@@ -38,10 +38,13 @@ jobs:
           pip install pytest httpx allure-pytest
 
       - name: Install Allure CLI
+        env:
+          ALLURE_VERSION: "2.46.2"
         run: |
-          curl -fsSL https://github.com/allure-framework/allure2/releases/latest/download/allure-2.32.2.tgz -o /tmp/allure.tgz
+          set -euo pipefail
+          curl -fsSL "https://github.com/allure-framework/allure2/releases/download/${ALLURE_VERSION}/allure-${ALLURE_VERSION}.tgz" -o /tmp/allure.tgz
           sudo tar -xzf /tmp/allure.tgz -C /opt
-          sudo ln -sf /opt/allure-2.32.2/bin/allure /usr/local/bin/allure
+          sudo ln -sf "/opt/allure-${ALLURE_VERSION}/bin/allure" /usr/local/bin/allure
           allure --version
 
       - name: Checkout previous gh-pages history
