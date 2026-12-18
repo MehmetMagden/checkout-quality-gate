@@ -1,5 +1,5 @@
 [![PR Quality Gate](https://github.com/MehmetMagden/checkout-quality-gate/actions/workflows/pr-gate.yml/badge.svg)](https://github.com/MehmetMagden/checkout-quality-gate/actions/workflows/pr-gate.yml)
-- Live Test Report (Allure): https://mehmetmagden.github.io/checkout-quality-gate/
+- Live Test Report (Allure): [https://report.aimaden.com](https://report.aimaden.com)
 
 # Checkout Quality Gate
 
