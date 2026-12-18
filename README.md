@@ -1,3 +1,6 @@
+[![PR Quality Gate](https://github.com/MehmetMagden/checkout-quality-gate/actions/workflows/pr-gate.yml/badge.svg)](https://github.com/MehmetMagden/checkout-quality-gate/actions/workflows/pr-gate.yml)
+- Live Test Report (Allure): https://mehmetmagden.github.io/checkout-quality-gate/
+
 # Checkout Quality Gate
 
 Automated quality-gate test suite (Playwright + Pytest) and CI/CD verification pipeline targeting a containerized e-commerce System Under Test (OWASP Juice Shop).

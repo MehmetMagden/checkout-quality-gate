@@ -10,6 +10,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
+    "allure-pytest>=2.13.0",
+    "playwright>=1.48.0",
+    "playtest-playwright>=0.5.0",
     "ruff>=0.6.0",
     "mypy>=1.10.0",
     "bandit>=1.7.9",
@@ -38,4 +41,4 @@ module = "pages.*"
 ignore_missing_imports = false
 
 [tool.bandit]
-exclude_dirs = ["tests "]
+exclude_dirs = ["tests"]
