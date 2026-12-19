@@ -1,2 +1,5 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"Verify the catalog endpoint responds with HTTP 200 and a non-empty product list.","52","test_get_products_returns_valid_catalog_payload","tests.api","2026-12-18","passed","2026-12-18","","test_catalog","",""
+"","12","test_login_invalid_password_raises_api_error","tests.api","2026-12-19","passed","2026-12-19","","test_api_client","",""
+"Verify the catalog endpoint responds with HTTP 200 and a non-empty product list.","18","test_get_products_returns_valid_catalog_payload","tests.api","2026-12-19","passed","2026-12-19","","test_catalog","",""
+"","11","test_search_products_returns_typed_models","tests.api","2026-12-19","passed","2026-12-19","","test_api_client","",""
+"","36","test_login_success_returns_auth_session","tests.api","2026-12-19","passed","2026-12-19","","test_api_client","",""
