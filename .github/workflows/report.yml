@@ -50,13 +50,16 @@ jobs:
       - name: Checkout previous gh-pages history
         continue-on-error: true
         run: |
-          git fetch origin gh-pages:gh-pages
-          git worktree add /tmp/gh-pages gh-pages
-          mkdir -p allure-results
-          if [ -d /tmp/gh-pages/history ]; then            
-            cp -r /tmp/gh-pages/history allure-results/history
+          set -euo pipefail
+          mkdir -p /tmp/prev-allure
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages:gh-pages
+            git worktree add /tmp/gh-pages gh-pages          
+            if [ -d /tmp/gh-pages/history ]; then            
+              cp -r /tmp/gh-pages/history/. /tmp/prev-allure/history
+            fi
+            git worktree remove --force /tmp/gh-pages || true
           fi
-          git worktree remove --force /tmp/gh-pages || true
 
       - name: Run API smoke tests with Allure results
         env:
@@ -79,6 +82,10 @@ jobs:
       - name: Generate Allure report
         run: |
           allure generate allure-results --clean -o allure-report
+          if [ -d /tmp/prev-allure/history ]; then
+            mkdir -p allure-report/history
+            cp -r /tmp/prev-allure/history/. allure-report/history/
+          fi
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
