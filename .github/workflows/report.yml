@@ -48,15 +48,14 @@ jobs:
           allure --version
 
       - name: Checkout previous gh-pages history
-        continue-on-error: true
         run: |
           set -euo pipefail
-          mkdir -p /tmp/prev-allure
+          mkdir -p allure-results
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
             git fetch origin gh-pages:gh-pages
-            git worktree add /tmp/gh-pages gh-pages          
-            if [ -d /tmp/gh-pages/history ]; then            
-              cp -r /tmp/gh-pages/history/. /tmp/prev-allure/history
+            git worktree add /tmp/gh-pages gh-pages
+            if [ -d /tmp/gh-pages/history ]; then
+              cp -r /tmp/gh-pages/history allure-results/history
             fi
             git worktree remove --force /tmp/gh-pages || true
           fi
