@@ -122,4 +122,18 @@ class JuiceShopClient:
             expected_status=expected_status,
         )
 
+    def update_basket_item(
+        self,
+        item_id: int,
+        quantity: int,
+        *,
+        expected_status: int = 200
+    ) -> httpx.Response:
+        return self.request(
+            "PUT","" \
+            f"/api/BasketItems/{item_id}",
+            json={"quantity": quantity},
+            expected_status=expected_status,
+        )
+
         

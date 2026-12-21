@@ -6,6 +6,7 @@ from collections.abc import Iterator
 import pytest
 
 from qg.api import JuiceShopClient
+from qg.data.factory import TestDataFactory, TestUser
 
 BASE_URL = os.getenv("SUT_BASE_URL", "http://127.0.0.1:3000")
 DEMO_EMAIL = os.getenv("JUICE_SHOP_EMAIL", "admin@juice-sh.op")
@@ -28,3 +29,17 @@ def auth_client() -> Iterator[JuiceShopClient]:
 @pytest.fixture
 def demo_credentials() -> tuple[str, str]:
     return DEMO_EMAIL, DEMO_PASSWORD
+
+
+@pytest.fixture
+def fresh_user() -> Iterator[TestUser]:
+    with JuiceShopClient(BASE_URL)  as client:
+        user = TestDataFactory(client).create_user()
+        yield user
+
+
+@pytest.fixture
+def fresh_user_client(fresh_user: TestUser) -> Iterator[JuiceShopClient]:
+    with JuiceShopClient(BASE_URL) as client:
+        client.login(fresh_user.email, fresh_user.password)
+        yield client
