@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 import httpx
 
-from qg.api.models import AuthSession, Product
+from qg.api.models import AuthSession, Basket, Product
 
 
 class APIError(AssertionError):
@@ -50,9 +50,6 @@ class JuiceShopClient:
         extra_headers = dict(raw_headers) if isinstance(raw_headers, Mapping) else {}
         headers = {**self._headers(), **extra_headers}
         response = self._client.request(method, path, headers=headers, **kwargs) # type: ignore[arg-type]
-        # not used in code
-        # headers = {**self._headers(), **dict(kwargs.pop("headers", {}))} # type: ignore[arg-type]
-        # response = self._client.request(method, path, headers=headers, **kwargs) # type: ignore[arg-type]
 
         if expected_status is not None and response.status_code != expected_status:
             detail = response.text[:300].strip() or "empty answer"
@@ -88,5 +85,41 @@ class JuiceShopClient:
         )
         items = response.json().get("data", [])
         return [Product.from_dict(item) for item in items]
+
+    def get_basket(self, basket_id: int, *, expected_status: int = 200) -> Basket | httpx.Response:
+        response = self.request(
+            "GET",
+            f"/rest/basket/{basket_id}",
+            expected_status=expected_status
+        )
+        if expected_status == 200:
+            return Basket.from_basket_response(response.json())
+        return response
+
+    def add_to_basket(
+            self,
+            basket_id: int,
+            product_id: int,
+            quantity: int = 1,
+            *,
+            expected_status: int = 200,
+    ) -> httpx.Response:
+        return self.request(
+            "POST",
+            "/api/BasketItems",
+            json={
+                "BasketId": basket_id,
+                "ProductId": product_id,
+                "quantity": quantity,
+            },
+            expected_status=expected_status,
+        )
+
+    def remove_basket_item(self, item_id: int, *, expected_status: int = 200) -> httpx.Response:
+        return self.request(
+            "DELETE",
+            f"/api/BasketItems/{item_id}",
+            expected_status=expected_status,
+        )
 
         
