@@ -23,4 +23,7 @@ storage_state*.json
 .vscode/
 .idea/
 
+.auth/
+storage_state*.son
+
 
