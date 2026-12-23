@@ -130,10 +130,84 @@ class JuiceShopClient:
         expected_status: int = 200
     ) -> httpx.Response:
         return self.request(
-            "PUT","" \
+            "PUT",
             f"/api/BasketItems/{item_id}",
             json={"quantity": quantity},
             expected_status=expected_status,
+        )
+
+    def create_address(
+            self,
+            *,
+            country: str = "Switzerland",
+            full_name: str = "QA Test User",
+            mobile_num: int = 79123456,
+            zip_code: str = "3067",
+            street_address: str = "Bollstrasse 10",
+            city: str = "Vechigen",
+            state: str = "BE",
+            expected_status: int = 201,
+    ) -> httpx.Response:
+        """Create a shipping address for the authenticated user."""
+        return self.request(
+            "POST",
+            "/api/Addresss/",
+            json={
+                "country": country,
+                "fullName": full_name,
+                "mobileNum": mobile_num,
+                "zipCode": zip_code,
+                "streetAddress": street_address,
+                "city": city,
+                "state": state,
+            },
+            expected_status=expected_status,
+        )
+
+    def create_card(
+        self,
+        *,
+        full_name: str = "QA Test User",
+        card_num: int = 4012888888881881,
+        exp_month: int = 12,
+        exp_year: int = 2080,
+        expected_status: int = 201,
+    ) -> httpx.Response:
+        """Register a payment card for the authenticated user."""
+        return self.request(
+            "POST",
+            "/api/Cards",
+            json={
+                "fullName": full_name,
+                "cardNum": card_num,
+                "expMonth": exp_month,
+                "expYear": exp_year,
+            },
+            expected_status=expected_status
+        )
+
+    def checkout_basket(
+            self,
+            basket_id: int,
+            *,
+            address_id: int,
+            payment_id: int,
+            delivery_method_id: int = 1,
+            expected_status: int = 200,
+    ) -> httpx.Response:
+        """Submit checkout for the target basket."""
+        return self.request(
+            "POST",
+            f"/rest/basket/{basket_id}/checkout",
+            json={
+                "couponData": "bnVsba==",
+                "orderDetails":{
+                    "paymentId": str(payment_id),
+                    "addressId": str(address_id),
+                    "deliveryMethodId": str(delivery_method_id),
+                },
+            },
+            expected_status=expected_status
         )
 
         
