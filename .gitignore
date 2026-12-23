@@ -17,13 +17,14 @@ blob-report/
 .env
 *.auth.json
 storage_state*.json
+.auth/
 
 # IDE
 .DS_Store
 .vscode/
 .idea/
 
-.auth/
-storage_state*.son
+
+
 
 
