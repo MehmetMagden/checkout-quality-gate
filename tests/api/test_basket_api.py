@@ -62,6 +62,7 @@ def test_add_invalid_product_to_basket_raises_api_error(
     assert exc_info.value.status_code in (400, 404, 500)
 
 
+@pytest.mark.risk("R-03")
 def test_isolated_user_basket_crud(
         fresh_user: TestUser,
         fresh_user_client: JuiceShopClient,
