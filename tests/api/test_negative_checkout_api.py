@@ -25,7 +25,8 @@ def test_add_nonexistent_product_rejected_r02(
 
 @pytest.mark.xfail(
     strict=True,
-    reason="SUT defect (R-08): Juice Shop accepts duplicate checkout and issues a new orderConfirmation",
+    reason="SUT defect (R-08): Juice Shop accepts duplicate checkout and" \
+    " issues a new order Confirmation",
 )
 def test_double_checkout_submission_does_not_duplicate_order_r08(
         fresh_user: TestUser,
