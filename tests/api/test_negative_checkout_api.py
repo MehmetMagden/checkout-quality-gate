@@ -6,6 +6,7 @@ from qg.api import APIError, JuiceShopClient
 from qg.data.factory import TestUser
 
 
+@pytest.mark.risk("R-02")
 def test_add_nonexistent_product_rejected_r02(
         fresh_user: TestUser,
         fresh_user_client: JuiceShopClient,
@@ -23,6 +24,8 @@ def test_add_nonexistent_product_rejected_r02(
 
     assert exc_info.value.status_code in (400, 404, 500)
 
+
+@pytest.mark.risk("R-08")
 @pytest.mark.xfail(
     strict=True,
     reason="SUT defect (R-08): Juice Shop accepts duplicate checkout and" \

@@ -14,6 +14,7 @@ def _extract_created_id(payload: dict[str, Any]) -> int:
     return int(raw_data["id"])
 
 
+@pytest.mark.risk("R-01")
 def test_checkout_total_matches_business_rule_r01(
         fresh_user: TestUser,
         fresh_user_client: JuiceShopClient
@@ -53,6 +54,7 @@ def test_checkout_total_matches_business_rule_r01(
         assert round(float(order_confirmation["totalPrice"]), 2) == expected_total
 
 
+@pytest.mark.risk("R-01")
 def test_checkout_fails_on_wrong_expected_total_simulation(
         fresh_user: TestUser,
         fresh_user_client: JuiceShopClient,
