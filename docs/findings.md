@@ -1,0 +1,1 @@
+R-08 — Duplicate Checkout Idempotency: Repeating POST /rest/basket/{id}/checkout with the same addressId and paymentId returns 200 with a distinct orderConfirmation instead of rejecting or returning the existing order.
